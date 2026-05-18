@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:icon="@drawable/ic_dashboard"
+            android:title="Pharmacy Dashboard" />
+        <item
+            android:id="@+id/nav_orders"
+            android:icon="@drawable/ic_orders"
+            android:title="Orders List" />
+        <item
+            android:id="@+id/nav_medicines"
+            android:icon="@drawable/ic_shop_medicines"
+            android:title="Shop Medicines" />
+        <item
+            android:id="@+id/nav_restricted"
+            android:icon="@drawable/ic_restricted"
+            android:title="Restricted Drugs" />
+    </group>
+
+    <item android:title="Account">
+        <menu>
+            <item
+                android:id="@+id/nav_signout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Sign Out"
+                app:itemIconTint="@null"/>
+        </menu>
+    </item>
+
+</menu>

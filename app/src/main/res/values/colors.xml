@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="teal_primary">#0D9488</color>
+    <color name="teal_light">#F0FDFA</color>
+    <color name="text_dark">#1F2937</color>
+    <color name="bg_gradient_start">#14B8A6</color>
+    <color name="bg_gradient_end">#0F766E</color>
+    <color name="light_grey">#CBD3D3</color>
+    <color name="teal700">#018786</color>
+
+
+    <color name="grey_text">#6B7280</color>
+</resources>

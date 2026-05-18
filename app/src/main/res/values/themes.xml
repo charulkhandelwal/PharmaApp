@@ -1,0 +1,52 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.PharmaApp" parent="Theme.Material3.Light.NoActionBar">
+    </style>
+
+   <!-- <style name="Theme.PharmaApp" parent="Base.Theme.PharmaApp">
+        <item name="android:statusBarColor">@color/toggle_text_color</item>
+        &lt;!&ndash; Use true for dark icons on a light bar, false for light icons &ndash;&gt;
+        <item name="android:windowLightStatusBar">true</item>
+
+    </style>-->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/teal_primary</item>
+        <item name="colorPrimaryDark">@color/teal_primary</item>
+        <item name="colorAccent">@color/teal_primary</item>
+
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
+
+        <item name="android:statusBarColor">@color/teal_primary</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="ToggleButtonStyle" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">#D1D5DB</item>
+        <item name="android:textColor">@color/toggle_text_color</item>
+        <item name="iconTint">@color/toggle_text_color</item>
+        <item name="backgroundTint">@android:color/white</item>
+    </style>
+
+    <style name="OtpBoxStyle">
+        <item name="android:layout_width">50dp</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_otp_box</item>
+        <item name="android:inputType">number</item>
+        <item name="android:maxLength">1</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.App.CornerSize50Percent" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        android:gravity="center_vertical">
+
+        <!--<ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_menu"
+            app:tint="#111827" />-->
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="MediCare Dashboard"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#111827"
+            android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Document Verification"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#1F2937"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvStepTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Step 1 of 4: Aadhaar Card"
+                android:textSize="16sp"
+                android:textColor="#6B7280"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="32dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_white"
+                android:elevation="2dp"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:baselineAligned="false">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <ImageView android:id="@+id/iconStep1" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_check_circle" app:tint="#0D9488"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aadhaar Card" android:textSize="12sp" android:textColor="#111827" android:layout_marginTop="8dp" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <ImageView android:id="@+id/iconStep2" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_document" app:tint="#9CA3AF"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pharmacy\nLicence" android:textSize="12sp" android:textColor="#6B7280" android:layout_marginTop="8dp" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <ImageView android:id="@+id/iconStep3" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_document" app:tint="#9CA3AF"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Degree\nCertificate" android:textSize="12sp" android:textColor="#6B7280" android:layout_marginTop="8dp" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                        <ImageView android:id="@+id/iconStep4" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_camera" app:tint="#9CA3AF"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Professional\nPhoto" android:textSize="12sp" android:textColor="#6B7280" android:layout_marginTop="8dp" android:gravity="center"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/uploadProgressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="32dp"
+                    android:progress="25"
+                    android:max="100"
+                    android:progressTint="#0D9488"
+                    android:progressBackgroundTint="#E5E7EB"/>
+
+                <ViewFlipper
+                    android:id="@+id/viewFlipperDocs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:displayedChild="0">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/btnUploadAadhaarFront"
+                            android:layout_width="145dp"
+                            android:layout_height="180dp"
+                            android:layout_marginEnd="16dp"
+                            android:background="@drawable/bg_upload_box">
+
+                            <LinearLayout
+                                android:id="@+id/placeholderAadhaarFront"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_upload" app:tint="#4B5563"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Front Side *" android:textSize="14sp" android:textStyle="bold" android:textColor="#1F2937" android:layout_marginTop="12dp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Click to upload Image" android:textSize="10sp" android:textColor="#6B7280" android:layout_marginTop="4dp" android:gravity="center"/>
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/imgPreviewAadhaarFront"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_margin="4dp"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnUploadAadhaarBack"
+                            android:layout_width="145dp"
+                            android:layout_height="180dp"
+                            android:background="@drawable/bg_upload_box">
+
+                            <LinearLayout
+                                android:id="@+id/placeholderAadhaarBack"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_upload" app:tint="#4B5563"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Back Side *" android:textSize="14sp" android:textStyle="bold" android:textColor="#1F2937" android:layout_marginTop="12dp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Click to upload Image" android:textSize="10sp" android:textColor="#6B7280" android:layout_marginTop="4dp" android:gravity="center"/>
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/imgPreviewAadhaarBack"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_margin="4dp"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/btnUploadLicence"
+                        android:layout_width="145dp"
+                        android:layout_height="180dp"
+                        android:background="@drawable/bg_upload_box">
+
+                        <LinearLayout
+                            android:id="@+id/placeholderLicence"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+                            <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_upload" app:tint="#4B5563"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Licence\nDocument *" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#1F2937" android:layout_marginTop="12dp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Click to upload\nPDF/Image" android:gravity="center" android:textSize="10sp" android:textColor="#6B7280" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/imgPreviewLicence"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_margin="4dp"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/btnUploadDegree"
+                        android:layout_width="145dp"
+                        android:layout_height="180dp"
+                        android:background="@drawable/bg_upload_box">
+
+                        <LinearLayout
+                            android:id="@+id/placeholderDegree"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+                            <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_upload" app:tint="#4B5563"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Certificate *" android:textSize="14sp" android:textStyle="bold" android:textColor="#1F2937" android:layout_marginTop="12dp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Click to upload\nPDF/Image" android:gravity="center" android:textSize="10sp" android:textColor="#6B7280" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/imgPreviewDegree"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_margin="4dp"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/btnUploadPhoto"
+                        android:layout_width="145dp"
+                        android:layout_height="180dp"
+                        android:background="@drawable/bg_upload_box">
+
+                        <LinearLayout
+                            android:id="@+id/placeholderPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+                            <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_upload" app:tint="#4B5563"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Passport\nPhoto *" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#1F2937" android:layout_marginTop="12dp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Click to upload Image" android:gravity="center" android:textSize="10sp" android:textColor="#6B7280" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/imgPreviewPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_margin="4dp"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                </ViewFlipper>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp">
+
+                    <TextView
+                        android:id="@+id/btnBack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="← BACK"
+                        android:textColor="#3B82F6"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_centerVertical="true"
+                        android:visibility="invisible"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnNext"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="UPLOAD &amp; CONTINUE →"
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="#0D9488"
+                        android:paddingHorizontal="24dp"
+                        app:cornerRadius="8dp"
+                        android:textStyle="bold"
+                        android:layout_alignParentEnd="true"/>
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
